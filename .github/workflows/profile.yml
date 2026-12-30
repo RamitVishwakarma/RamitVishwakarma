@@ -1,0 +1,42 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+concurrency: profile-refresh
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: widgets
+          path: widgets
+      - name: Link published articles
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/writing.mjs
+          if ! git diff --quiet -- README.md; then
+            git commit -m "Link newly published articles" -- README.md
+            git push origin HEAD:main
+          fi
+      - name: Refresh public activity and languages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/widgets.mjs
+          cd widgets
+          git add -- *.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh contribution snake and language mix"
+            git push origin HEAD:widgets
+          fi
