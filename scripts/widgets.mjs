@@ -3,9 +3,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const query = `query($cursor:String) {
   user(login:"RamitVishwakarma") {
-    contributionsCollection { contributionCalendar { weeks {
-      contributionDays { weekday contributionLevel }
-    } } }
+    contributionsCollection { contributionCalendar {
+      totalContributions
+      weeks { contributionDays { weekday contributionLevel } }
+    } }
     repositories(first:100,after:$cursor,ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false) {
       pageInfo { endCursor hasNextPage }
       nodes { languages(first:100) { edges { size node { name color } } } }
@@ -13,13 +14,13 @@ const query = `query($cursor:String) {
   }
 }`;
 
-let cursor, weeks;
+let cursor, calendar;
 const totals = new Map();
 do {
   const args = ['api', 'graphql', '-f', 'query=' + query];
   if (cursor) args.push('-f', 'cursor=' + cursor);
   const { data: { user } } = JSON.parse(execFileSync('gh', args));
-  weeks = user.contributionsCollection.contributionCalendar.weeks;
+  calendar = user.contributionsCollection.contributionCalendar;
   for (const repo of user.repositories.nodes) {
     for (const {size, node} of repo.languages.edges) {
       const bytes = (totals.get(node.name)?.bytes ?? 0) + size;
@@ -29,7 +30,10 @@ do {
   const page = user.repositories.pageInfo;
   cursor = page.hasNextPage && page.endCursor;
 } while (cursor);
-if (!totals.size || weeks.length < 50) throw Error('Incomplete GitHub data');
+const { weeks, totalContributions } = calendar;
+if (!totals.size || weeks.length < 50 || !Number.isSafeInteger(totalContributions) || totalContributions < 0) {
+  throw Error('Incomplete GitHub data');
+}
 
 const languages = [...totals.values()].sort((a,b) => b.bytes - a.bytes);
 const sum = list => list.reduce((n,l) => n + l.bytes, 0);
@@ -76,8 +80,14 @@ function snake(dark) {
   const path = 'M'+route.map(p=>p.join(' ')).join('L');
   const duration = (route.length-1)*speed;
   const start = 3.8;
-  const svg = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 112" width="${width*2}" height="224">`,
-    '<title>A coral snake eating my GitHub contributions, one week at a time</title>',
+  const count = totalContributions.toLocaleString('en-US');
+  const label = totalContributions === 1 ? 'contribution in the last year' : 'contributions in the last year';
+  const svg = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 192" width="${width*2}" height="384">`,
+    `<title>${count} ${label} on GitHub</title>`,
+    `<text x="0" y="54" font-family="Arial,sans-serif" font-size="32" fill="${dark?'#e6edf3':'#1f2328'}">` +
+      `<tspan font-size="60" font-weight="bold" fill="${dark?'#9be2d8':'#14685d'}">${count}</tspan>` +
+      `<tspan dx="14">${label}</tspan></text>`,
+    `<svg y="80" width="${width}" height="112" overflow="hidden">`,
     `<style>.body{display:none}
     @media (prefers-reduced-motion:no-preference){
       .body{display:block;offset-path:path('${path}');animation:move ${duration}s linear infinite}
@@ -96,7 +106,7 @@ function snake(dark) {
     svg.push(`<g class="body" style="animation-delay:${(i*speed*0.76-start).toFixed(3)}s;offset-anchor:0px 0px">
     <circle r="${radius}" fill="${i?'#ff8969':'#ff684f'}"/>${i?'':'<circle cx="2.5" cy="-3" r="1.45"/><circle cx="2.5" cy="3" r="1.45"/>'}</g>`);
   }
-  return svg.join('\n')+'\n</svg>';
+  return svg.join('\n')+'\n</svg></svg>';
 }
 
 mkdirSync('widgets', {recursive:true});
