@@ -85,7 +85,7 @@ In [docU](https://docu.ramitvishwakarma.in/), I attach a ProseMirror mark to the
 ### Tools I use
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,threejs,nodejs,go,swift,postgres,redis,docker,kubernetes&amp;theme=dark&amp;perline=12">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Creact%2Cnextjs%2Ctailwind%2Cthreejs%2Cnodejs%2Cgo%2Cswift%2Cpostgres%2Credis%2Cdocker%2Ckubernetes&amp;theme=dark&amp;perline=12">
   <img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,threejs,nodejs,go,swift,postgres,redis,docker,kubernetes&amp;theme=light&amp;perline=12" alt="TypeScript, React, Next.js, Tailwind, Three.js, Node.js, Go, Swift, PostgreSQL, Redis, Docker and Kubernetes">
 </picture>
 
