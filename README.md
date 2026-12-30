@@ -11,7 +11,7 @@
 
 I turn client requests into features for **AI voice and video agents**. I built a visual call editor, controls for who can launch campaigns and a Go service that streams reports from PostgreSQL.
 
-I built the **video platform behind Dharavi Didi** for Weya’s client Adani Navbharat. Residents can ask about housing eligibility, paperwork and moving dates.
+For Weya’s client Adani Navbharat, I built the **video platform behind Dharavi Didi**. Residents can ask about housing eligibility, paperwork and moving dates.
 
 <a href="https://www.weya.ai/blog/adani-dharavi-didi"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/didi-dark.svg">
@@ -37,13 +37,13 @@ I built the **video platform behind Dharavi Didi** for Weya’s client Adani Nav
 
 </details>
 
-#### [TEEM (now SalesRaga)](https://salesraga.ai/) · Frontend intern
+#### [TEEM (now SalesRaga)](https://salesraga.ai/) · Frontend intern
 
-I built the **sales pipeline, contact forms and calendar**. Brokers can review a buyer’s notes, drag a deal to the next stage and book a site visit.
+I built the **deal pipeline, contact forms and calendar** for this real estate CRM. Brokers can review a buyer’s notes, drag the deal to the next stage and schedule a property visit.
 
 <a href="https://salesraga.ai/industries/real-estate/lead-management"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/salesraga-dark.svg">
-  <img width="100%" src="./assets/salesraga.svg" alt="TEEM (now SalesRaga), a real estate CRM. A broker follows up on a buyer’s enquiry and schedules a site visit for Saturday at 11 AM.">
+  <img width="100%" src="./assets/salesraga.svg" alt="TEEM (now SalesRaga), a real estate CRM. A broker follows up on a buyer’s enquiry and schedules a site visit for Saturday at 11:00.">
 </picture></a>
 
 <details>
@@ -60,7 +60,7 @@ I built the **sales pipeline, contact forms and calendar**. Brokers can review a
 
 #### KonnectYari · Frontend engineering intern
 
-I added Microsoft Azure labs to **cloudX**, a training platform that already supported AWS. I built the account controls, class scheduling and screens where learners find and repeat exercises.
+I built **accounts, permissions and class scheduling** for cloudX, a hands-on cloud training platform. I added Microsoft Azure labs alongside AWS and built the screens learners use to find and repeat exercises.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cloudx-dark.svg">
@@ -80,10 +80,7 @@ I added Microsoft Azure labs to **cloudX**, a training platform that already sup
 
 #### Outlier · Frontend development for AI training
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/outlier-dark.svg">
-  <img width="100%" src="./assets/outlier.svg" alt="Outlier · I built several complete web interfaces as training examples for AI models.">
-</picture>
+I built several complete web interfaces as training examples for AI models.
 
 ### Selected projects
 
