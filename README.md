@@ -126,7 +126,7 @@ Twin Crown is one of my **three freelance clients**. I also built a course edito
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RamitVishwakarma/RamitVishwakarma/widgets/snake-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/RamitVishwakarma/RamitVishwakarma/widgets/snake-light.svg" alt="A snake eating the last year of GitHub contributions">
+  <img width="100%" src="https://raw.githubusercontent.com/RamitVishwakarma/RamitVishwakarma/widgets/snake-light.svg" alt="GitHub contribution count and activity over the last year, with an animated snake">
 </picture>
 
 ### Engineering notes
