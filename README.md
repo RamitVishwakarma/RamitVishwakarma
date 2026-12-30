@@ -7,7 +7,7 @@
 
 ### Experience
 
-#### [Weya AI](https://www.weya.ai/) · Intern → Full-stack developer
+#### [Weya AI](https://www.weya.ai/) · Frontend intern → Full-stack engineer
 
 I turn client requests into features for **AI voice and video agents**. I built a visual call editor, controls for who can launch campaigns and a Go service that streams reports from PostgreSQL.
 
